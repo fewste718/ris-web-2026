@@ -1,0 +1,90 @@
+{
+  "dateLocal": "2026-11-04",
+  "timezone": "Europe/Moscow",
+  "checkedBy": "Пантин Данил Денисович",
+  "method": "manual-browser-network-sql-and-terminal",
+  "browser": "Google Chrome",
+  "applicationCommit": "c0f29a806da22e727fe3b8ec856750cd69d9b96e",
+  "publishedApplicationCommit": "6af83b0f9cb7597a3dee5a1d1c6e49add23b7b56",
+  "environment": {
+    "dotnetSdk": "9.0.320",
+    "node": "24.15.0",
+    "npm": "11.12.1",
+    "postgresql": "18.4",
+    "frontendPort": 5173,
+    "apiPort": 5000,
+    "databasePort": 55439,
+    "database": "mobius_support",
+    "migrationsResult": "already-up-to-date"
+  },
+  "ticket": {
+    "id": 72,
+    "number": "SUP-2026-0070",
+    "title": "Не печатает сетевой принтер",
+    "description": "После отправки задания документ не появляется в очереди принтера.",
+    "equipmentId": 7,
+    "clientId": 3,
+    "createdByUserId": 1,
+    "createdAt": "2026-11-04T10:40:08.415098+00:00"
+  },
+  "stages": [
+    {
+      "stage": "created",
+      "request": "POST /api/support-tickets",
+      "observedHttpStatus": 201,
+      "status": "New",
+      "assigneeUserId": null,
+      "evidence": ["created.png", "created-response.png", "created-sql.png"]
+    },
+    {
+      "stage": "assigned",
+      "request": "PATCH /api/support-tickets/72/assignee",
+      "status": "New",
+      "assigneeUserId": 2,
+      "evidence": ["assigned.png", "assigned-response.png", "assigned-sql.png"]
+    },
+    {
+      "stage": "in-progress",
+      "request": "PATCH /api/support-tickets/72/status",
+      "actorLogin": "engineer1",
+      "status": "InProgress",
+      "assigneeUserId": 2,
+      "evidence": ["in-progress.png", "in-progress-response.png", "before-restart-sql.png"]
+    }
+  ],
+  "restart": {
+    "apiStoppedAndStarted": true,
+    "databaseInitiallyStoppedWithApi": true,
+    "databaseRelaunchedFromSeparateTerminal": true,
+    "apiRestartRepeatedAfterFix": true,
+    "sqlSucceededWithApiStopped": true,
+    "browserReloadedAfterApiStarted": true,
+    "observedFinalStatus": "InProgress",
+    "observedFinalAssigneeUserId": 2,
+    "observedPreservedFields": ["id", "number", "title", "description", "equipment", "client", "assignee", "status"],
+    "evidence": ["api-stopped.png", "database-with-api-stopped.png", "api-restarted.png", "after-restart.png"]
+  },
+  "accessChecks": [
+    {
+      "request": "POST /api/support-tickets",
+      "authentication": "none",
+      "observedHttpStatus": 401,
+      "evidence": "unauthorized.png"
+    },
+    {
+      "request": "GET /api/support-tickets/72",
+      "actorLogin": "engineer2",
+      "actorId": 3,
+      "observedHttpStatus": 403,
+      "evidence": "forbidden.png"
+    }
+  ],
+  "openChecks": {
+    "readmeLaunchByAnotherPerson": "not-performed",
+    "sevenMinuteRehearsal": "not-performed",
+    "newTicketFullWorkflowAfterFinalStartupFix": "planned-for-rehearsal",
+    "firefoxAndEdge": "not-performed",
+    "fiveListLoadsWithinTwoSeconds": "not-performed"
+  },
+  "evidenceNote": "Сводка составлена по скриншотам ручного прогона. Имена PNG относятся к ../../images/lab-13/. Для PATCH сохранены тела ответов; коды этих ответов отдельно не зафиксированы. Полного экспорта HAR нет. Автоматические результаты ЛР12 не обозначаются новым прогоном ЛР13."
+}

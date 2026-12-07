@@ -1,0 +1,97 @@
+[
+  {
+    "file": "../../images/lab-13/missing-connection.png",
+    "sha256": "8f3056a1ecbc38a06865d30548defdfd5c725f8b95af5c82d0efab3dd951673c",
+    "bytes": 42804
+  },
+  {
+    "file": "../../images/lab-13/migrations.png",
+    "sha256": "9f7b5786cb7ce70e5a4760242953cc47d1dc600344a382c8ea7cfdc4583815dc",
+    "bytes": 54776
+  },
+  {
+    "file": "../../images/lab-13/health.png",
+    "sha256": "19066add8db87e9ec83a8638689b77d0d17f1a2d5c27a873fff8c55f43346d1b",
+    "bytes": 18493
+  },
+  {
+    "file": "../../images/lab-13/created.png",
+    "sha256": "5a3e4301c5b99360fd678de2c099335e41dd6dd50c8fa6d762ac494ecdcf446a",
+    "bytes": 164844
+  },
+  {
+    "file": "../../images/lab-13/created-response.png",
+    "sha256": "1781210079ba160197b77a3729eb3940e243598916c441eaa2ead27fc9b5fb53",
+    "bytes": 40098
+  },
+  {
+    "file": "../../images/lab-13/created-sql.png",
+    "sha256": "10a3b01e76882defd4e10979847ff0dbd75e90ff88e62218bfa7697e55bfec89",
+    "bytes": 23309
+  },
+  {
+    "file": "../../images/lab-13/assigned.png",
+    "sha256": "f9ae4524efb466dbc941934988bb72598febaa7fe5ebeb46eb12a64a3053d432",
+    "bytes": 86348
+  },
+  {
+    "file": "../../images/lab-13/assigned-response.png",
+    "sha256": "3bf055ddf9444d01347468243d37c637abf330975631598e6515cf3be6edc72d",
+    "bytes": 43321
+  },
+  {
+    "file": "../../images/lab-13/assigned-sql.png",
+    "sha256": "a7731f966bbffb2cc75f398f68e1291c7f6fbcd6de082c38ef824477a0bb94d1",
+    "bytes": 37388
+  },
+  {
+    "file": "../../images/lab-13/in-progress.png",
+    "sha256": "2f26936f9a0350afed06caf250744bb69fb75d352c75908e0a254db563d501ae",
+    "bytes": 83917
+  },
+  {
+    "file": "../../images/lab-13/in-progress-response.png",
+    "sha256": "6d57fab533e3fad66dac8d8e4e0a033d7f03c7e01b26977b98d348372cb4636b",
+    "bytes": 47991
+  },
+  {
+    "file": "../../images/lab-13/before-restart-sql.png",
+    "sha256": "2e8af3b51f67a91ec2bf4879cdb05e6b769be528a35894e1f7ba1f2579074e67",
+    "bytes": 49226
+  },
+  {
+    "file": "../../images/lab-13/database-unavailable.png",
+    "sha256": "3d8a6948baddf68fb7ad452b4a52ac404dd42599591244aaffa0102a33b26a25",
+    "bytes": 32099
+  },
+  {
+    "file": "../../images/lab-13/api-stopped.png",
+    "sha256": "31fd23932011998b8470606cabad8169c7b1bdd969ca5e9afcd94618fb6a4e1f",
+    "bytes": 215864
+  },
+  {
+    "file": "../../images/lab-13/database-with-api-stopped.png",
+    "sha256": "47f8857c2d66abfab682e4f767d6b6002e47adfb0afd09f6f9ab694de1b8c59c",
+    "bytes": 70077
+  },
+  {
+    "file": "../../images/lab-13/api-restarted.png",
+    "sha256": "eea80c14f4e1d73c265ec9a436ad36699131f1a98d2ba112a215f1efb1056390",
+    "bytes": 45247
+  },
+  {
+    "file": "../../images/lab-13/after-restart.png",
+    "sha256": "cdf6cd75153a14a2ea5695ebaeb2f1abf69dff6068efdb09067cfda320c4db74",
+    "bytes": 94177
+  },
+  {
+    "file": "../../images/lab-13/unauthorized.png",
+    "sha256": "fa56bb01280914d7846d86398f49be347dc58f1faa58614f9d3875de1a6a5b42",
+    "bytes": 22364
+  },
+  {
+    "file": "../../images/lab-13/forbidden.png",
+    "sha256": "533c4795d18e3351a7c97aeae38af66a0fe847b92603379c7cd7c83c778c9e23",
+    "bytes": 32035
+  }
+]

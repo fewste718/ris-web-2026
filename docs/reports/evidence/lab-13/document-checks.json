@@ -1,0 +1,19 @@
+{
+  "dateLocal": "2026-12-07",
+  "status": "passed",
+  "markdownFilesChecked": 6,
+  "localLinksChecked": 182,
+  "localAnchorsChecked": 16,
+  "screenshotCount": 19,
+  "screenshotHashesAndPngHeaders": "passed",
+  "requiredReportSections": 6,
+  "requiredCourseNoteSections": 7,
+  "applicationCodeChanges": 0,
+  "referencedScreenshots": 15,
+  "jsonSyntax": "passed",
+  "observerWordingHits": 0,
+  "textFilesChecked": 175,
+  "privateConfigurationHits": 0,
+  "rawJwtHits": 0,
+  "validationScope": "Документация и сохранённые материалы; новые HTTP, браузерные или нагрузочные тесты не выполнялись."
+}
