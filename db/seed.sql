@@ -11,14 +11,14 @@ INSERT INTO equipment (id, name, client_id) VALUES
     (8, 'Файловый сервер 01', 4);
 
 -- Учебные хеши ASP.NET Core PasswordHasher (PBKDF2).
--- Исходные случайные пароли не сохранялись; вход в систему в ЛР9 не реализуется.
+-- Хеши соответствуют учебным учёткам из README.
 INSERT INTO users (id, login, full_name, role, password_hash) VALUES
     (1, 'dispatcher1', 'Диспетчер 1', 'Dispatcher',
-     'AQAAAAIAAYagAAAAED3dul177ZRdcM8wAY6JtCPPMYLXttLpfDYgmWPcSlXBDhwxYzIqrgSm3U0OxTEpZg=='),
+     'AQAAAAIAAYagAAAAEN1XHvHfeLR/CvM4gt4xOSGZdD/PTlkrf+DENnFw0ME0PwYU/49gNFgYpEiHY1o4Vg=='),
     (2, 'engineer1', 'Инженер 1', 'Engineer',
-     'AQAAAAIAAYagAAAAEJ5xGucLBig6fYmt3HmipYZUmBZ/8ijoami07slzi6oS14898dubiWVvl8kbD9E/XQ=='),
+     'AQAAAAIAAYagAAAAEG+oQQiyvY0yNwPyyZQ6tX4ZGn7dtZipnqC5Ae26AL0u1hKeGjkh9YllT0BheZZWew=='),
     (3, 'engineer2', 'Инженер 2', 'Engineer',
-     'AQAAAAIAAYagAAAAEPegoACPr2Pzpiofk6omGhLgjUdllVW1tUQryLB+6W5geGgFbH0gx/1b0lxNr7NPCg==');
+     'AQAAAAIAAYagAAAAEBSoxAMxx8AI9sdz8fZqswutM4jyH0x/4F3YavGfT7w9H0mjE9qpG5syTPZCTe06LA==');
 
 INSERT INTO support_tickets
     (id, number, title, description, equipment_id, status,

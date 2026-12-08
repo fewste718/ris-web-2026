@@ -11,7 +11,7 @@ using Microsoft.IdentityModel.Tokens;
 
 namespace backend.Auth;
 
-public sealed class AuthService(AppDbContext db, IPasswordHasher<User> passwordHasher, JwtOptions jwt)
+public sealed class AuthService(AppDbContext db, IPasswordHasher<User> passwordHasher, JwtOptions jwt) : IAuthService
 {
     // Проверка неизвестного логина также выполняет password hasher и возвращает ту же ошибку.
     private static readonly User MissingUser = new();

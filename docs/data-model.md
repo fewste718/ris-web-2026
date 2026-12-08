@@ -107,6 +107,8 @@ erDiagram
 
 Схема реализована в `db/schema.sql`: `Client` → `clients`, `Equipment` → `equipment`, `User` → `users`, `SupportTicket` → `support_tickets`. Имена SQL записаны без кавычек в `snake_case`; имена полей JSON ЛР8 сохраняются.
 
+`clients.name`, `equipment.name` и `users.full_name` имеют длину до 200 символов. Для `users.login` предел равен 100, для `users.password_hash` — 256. Индексы внешних ключей используют суффикс `_idx`. В итоговой схеме EF имена и состав индексов совпадают с SQL.
+
 | Поле модели / JSON | Столбец SQL |
 |---|---|
 | clientId у оборудования | equipment.client_id |
@@ -132,6 +134,6 @@ erDiagram
 | SupportTicket.AssigneeUserId | support_tickets.assignee_user_id |
 | SupportTicket.CreatedAt | support_tickets.created_at |
 
-`SupportTicketStatus` и `UserRole` сохраняются строками с исходными кодами. Обязательность полей, длины, CHECK, внешние ключи и уникальность задаются в `AppDbContext`. Миграция создаёт начальные справочники, после чего HTTP-запросы читают их из БД. `ReferenceData` служит только источником начальных данных миграции.
+`SupportTicketStatus` и `UserRole` сохраняются строками с исходными кодами. Обязательность полей, длины, CHECK, внешние ключи и уникальность задаются в `AppDbContext`. Миграция создаёт начальные справочники, после чего HTTP-запросы читают их из БД. `ReferenceData` содержит данные для миграций и проверки сервиса с хранилищем в памяти.
 
 Технический `id` формирует identity-столбец. Для отдельного человеческого номера добавлена последовательность `support_ticket_number_seq`; уникальный индекс защищает `number` от повторов. Счётчик сохраняется при перезапуске API. Оба PATCH используют транзакцию и блокировку строки до проверки и сохранения изменения.

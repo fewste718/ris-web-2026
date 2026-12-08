@@ -1,4 +1,5 @@
 using backend.Services;
+using backend.Stores;
 using backend.Filters;
 using backend.Data;
 using backend.Auth;
@@ -26,7 +27,7 @@ var jwt = builder.Configuration.GetSection("Jwt").Get<JwtOptions>() ?? new JwtOp
 jwt.Validate();
 builder.Services.AddSingleton(jwt);
 builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
-builder.Services.AddScoped<AuthService>();
+builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(options =>
 {
     options.MapInboundClaims = false;
@@ -96,6 +97,8 @@ builder.Services.AddSwaggerGen(options =>
     options.OperationFilter<AuthorizationOperationFilter>();
 });
 builder.Services.AddSingleton<IApplicationInfoService, ApplicationInfoService>();
+builder.Services.AddScoped<IReferenceDataService, ReferenceDataService>();
+builder.Services.AddScoped<ISupportTicketStore, EfSupportTicketStore>();
 builder.Services.AddScoped<ISupportTicketService, SupportTicketService>();
 
 var app = builder.Build();

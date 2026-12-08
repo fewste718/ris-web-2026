@@ -9,7 +9,7 @@ namespace backend.Controllers;
 [ProducesResponseType<ValidationProblemDetails>(StatusCodes.Status400BadRequest)]
 [ProducesResponseType<ProblemDetails>(StatusCodes.Status401Unauthorized)]
 [ProducesResponseType<ProblemDetails>(StatusCodes.Status500InternalServerError)]
-public sealed class AuthController(AuthService auth) : ControllerBase
+public sealed class AuthController(IAuthService auth) : ControllerBase
 {
     [HttpPost("login")]
     [AllowAnonymous]

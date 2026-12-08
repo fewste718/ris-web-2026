@@ -23,7 +23,7 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
             });
             entity.HasKey(item => item.Id).HasName("clients_pkey");
             entity.Property(item => item.Id).HasColumnName("id").UseIdentityByDefaultColumn().HasIdentityOptions(startValue: 5);
-            entity.Property(item => item.Name).HasColumnName("name").IsRequired();
+            entity.Property(item => item.Name).HasColumnName("name").HasMaxLength(200).IsRequired();
             entity.HasData(ReferenceData.Clients);
         });
 
@@ -36,10 +36,11 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
             });
             entity.HasKey(item => item.Id).HasName("equipment_pkey");
             entity.Property(item => item.Id).HasColumnName("id").UseIdentityByDefaultColumn().HasIdentityOptions(startValue: 9);
-            entity.Property(item => item.Name).HasColumnName("name").IsRequired();
+            entity.Property(item => item.Name).HasColumnName("name").HasMaxLength(200).IsRequired();
             entity.Property(item => item.ClientId).HasColumnName("client_id");
             entity.HasOne<Client>().WithMany().HasForeignKey(item => item.ClientId)
                 .OnDelete(DeleteBehavior.Restrict).HasConstraintName("equipment_client_id_fkey");
+            entity.HasIndex(item => item.ClientId).HasDatabaseName("equipment_client_id_idx");
             entity.HasData(ReferenceData.Equipment);
         });
 
@@ -55,11 +56,11 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
             });
             entity.HasKey(item => item.Id).HasName("users_pkey");
             entity.Property(item => item.Id).HasColumnName("id").UseIdentityByDefaultColumn().HasIdentityOptions(startValue: 4);
-            entity.Property(item => item.Login).HasColumnName("login").IsRequired();
+            entity.Property(item => item.Login).HasColumnName("login").HasMaxLength(100).IsRequired();
             entity.HasIndex(item => item.Login).IsUnique().HasDatabaseName("users_login_key");
-            entity.Property(item => item.FullName).HasColumnName("full_name").IsRequired();
+            entity.Property(item => item.FullName).HasColumnName("full_name").HasMaxLength(200).IsRequired();
             entity.Property(item => item.Role).HasColumnName("role").HasConversion<string>().HasMaxLength(16);
-            entity.Property(item => item.PasswordHash).HasColumnName("password_hash").IsRequired();
+            entity.Property(item => item.PasswordHash).HasColumnName("password_hash").HasMaxLength(256).IsRequired();
             entity.HasData(ReferenceData.Users);
         });
 
@@ -93,6 +94,8 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
                 .OnDelete(DeleteBehavior.Restrict).HasConstraintName("support_tickets_assignee_user_id_fkey");
             entity.HasIndex(item => item.Status).HasDatabaseName("support_tickets_status_idx");
             entity.HasIndex(item => item.EquipmentId).HasDatabaseName("support_tickets_equipment_id_idx");
+            entity.HasIndex(item => item.AssigneeUserId).HasDatabaseName("support_tickets_assignee_user_id_idx");
+            entity.HasIndex(item => item.CreatedByUserId).HasDatabaseName("support_tickets_created_by_user_id_idx");
         });
     }
 }

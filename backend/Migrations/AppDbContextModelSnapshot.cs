@@ -36,7 +36,8 @@ namespace backend.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("text")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
                         .HasColumnName("name");
 
                     b.HasKey("Id")
@@ -78,13 +79,15 @@ namespace backend.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("text")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
                         .HasColumnName("name");
 
                     b.HasKey("Id")
                         .HasName("equipment_pkey");
 
-                    b.HasIndex("ClientId");
+                    b.HasIndex("ClientId")
+                        .HasDatabaseName("equipment_client_id_idx");
 
                     b.ToTable("equipment", null, t =>
                         {
@@ -164,9 +167,11 @@ namespace backend.Migrations
                     b.HasKey("Id")
                         .HasName("support_tickets_pkey");
 
-                    b.HasIndex("AssigneeUserId");
+                    b.HasIndex("AssigneeUserId")
+                        .HasDatabaseName("support_tickets_assignee_user_id_idx");
 
-                    b.HasIndex("CreatedByUserId");
+                    b.HasIndex("CreatedByUserId")
+                        .HasDatabaseName("support_tickets_created_by_user_id_idx");
 
                     b.HasIndex("EquipmentId")
                         .HasDatabaseName("support_tickets_equipment_id_idx");
@@ -204,17 +209,20 @@ namespace backend.Migrations
 
                     b.Property<string>("FullName")
                         .IsRequired()
-                        .HasColumnType("text")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
                         .HasColumnName("full_name");
 
                     b.Property<string>("Login")
                         .IsRequired()
-                        .HasColumnType("text")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
                         .HasColumnName("login");
 
                     b.Property<string>("PasswordHash")
                         .IsRequired()
-                        .HasColumnType("text")
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)")
                         .HasColumnName("password_hash");
 
                     b.Property<string>("Role")

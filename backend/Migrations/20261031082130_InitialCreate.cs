@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
@@ -135,9 +135,9 @@ namespace backend.Migrations
                 columns: new[] { "id", "full_name", "login", "password_hash", "role" },
                 values: new object[,]
                 {
-                    { 1, "Диспетчер 1", "dispatcher1", "AQAAAAIAAYagAAAAED3dul177ZRdcM8wAY6JtCPPMYLXttLpfDYgmWPcSlXBDhwxYzIqrgSm3U0OxTEpZg==", "Dispatcher" },
-                    { 2, "Инженер 1", "engineer1", "AQAAAAIAAYagAAAAEJ5xGucLBig6fYmt3HmipYZUmBZ/8ijoami07slzi6oS14898dubiWVvl8kbD9E/XQ==", "Engineer" },
-                    { 3, "Инженер 2", "engineer2", "AQAAAAIAAYagAAAAEPegoACPr2Pzpiofk6omGhLgjUdllVW1tUQryLB+6W5geGgFbH0gx/1b0lxNr7NPCg==", "Engineer" }
+                    { 1, "Диспетчер 1", "dispatcher1", "AQAAAAIAAYagAAAAEN1XHvHfeLR/CvM4gt4xOSGZdD/PTlkrf+DENnFw0ME0PwYU/49gNFgYpEiHY1o4Vg==", "Dispatcher" },
+                    { 2, "Инженер 1", "engineer1", "AQAAAAIAAYagAAAAEG+oQQiyvY0yNwPyyZQ6tX4ZGn7dtZipnqC5Ae26AL0u1hKeGjkh9YllT0BheZZWew==", "Engineer" },
+                    { 3, "Инженер 2", "engineer2", "AQAAAAIAAYagAAAAEBSoxAMxx8AI9sdz8fZqswutM4jyH0x/4F3YavGfT7w9H0mjE9qpG5syTPZCTe06LA==", "Engineer" }
                 });
 
             migrationBuilder.InsertData(
